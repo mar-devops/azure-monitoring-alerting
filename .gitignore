@@ -1,0 +1,6 @@
+deploy.txt
+deploy.txt
+.env
+*.parameters.local.json
+.azure/
+main.json
