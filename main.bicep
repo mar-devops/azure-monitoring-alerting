@@ -47,23 +47,22 @@ resource diagSettings 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview'
   }
 }
 
-
-
-
 resource actionGroup 'Microsoft.Insights/actionGroups@2023-01-01' = {
   name: actionGroupName
   location: 'global'
   properties: {
-    emailReceivers: [{emailAddress: alertEmail
-        name: 'alert'
-        useCommonAlertSchema: true}]
-    enabled: true
-    eventHubReceivers: []
     groupShortName: 'ActionGroup'
+    enabled: true
+    emailReceivers: [
+      {
+        name: 'alert'
+        emailAddress: alertEmail
+        useCommonAlertSchema: true
+      }
+    ]
+    eventHubReceivers: []
   }
 }
-
-
 
 resource scheduledQueryRule 'Microsoft.Insights/scheduledQueryRules@2021-08-01' = {
   name: scheduledQueryName
